@@ -1,0 +1,35 @@
+---
+# Base OS + shell baseline. Reusable across all blueprint VMs (not app-specific):
+# zsh + Starship prompt + the standard .zshrc, with the user's login shell set to zsh.
+- name: Install base shell packages
+  ansible.builtin.apt:
+    name:
+      - zsh
+      - curl
+      - git
+    state: present
+    update_cache: true
+
+- name: Download Starship installer
+  ansible.builtin.get_url:
+    url: https://starship.rs/install.sh
+    dest: /tmp/starship-install.sh
+    mode: "0755"
+
+- name: Install Starship prompt
+  ansible.builtin.command: /tmp/starship-install.sh --yes --bin-dir /usr/local/bin
+  args:
+    creates: /usr/local/bin/starship
+
+- name: Deploy standard .zshrc
+  ansible.builtin.copy:
+    src: zshrc
+    dest: "/home/{{ deploy_user }}/.zshrc"
+    owner: "{{ deploy_user }}"
+    group: "{{ deploy_user }}"
+    mode: "0644"
+
+- name: Set login shell to zsh
+  ansible.builtin.user:
+    name: "{{ deploy_user }}"
+    shell: /usr/bin/zsh

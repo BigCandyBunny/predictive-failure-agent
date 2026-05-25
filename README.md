@@ -19,7 +19,7 @@ Agentic loop: **perceive → reason → act**
 
 ```
 infra/tofu/      OpenTofu module — provisions the VM on Proxmox (bpg/proxmox)
-infra/ansible/   Ansible — installs Docker + Caddy host, baseline hardening
+infra/ansible/   Ansible — base (zsh + Starship + hardening) + app_host (Docker + Caddy)
 deploy/          docker-compose.yml + Caddyfile (app + reverse proxy + model slot)
 src/pfa/         FastAPI service: api / data / models / agent
 tests/           pytest smoke tests
@@ -46,13 +46,18 @@ This repo is built to be synced to the dev VM **aiec (`192.168.1.21`, VMID 421)*
 
 1. Push this repo to its remote (or `rsync`/`git clone` onto the VM).
 2. On the VM, run the host setup once: `cd infra/ansible && ansible-playbook -i inventory.ini playbook.yml`
-   — installs Docker + Compose plugin, creates the deploy user, applies baseline hardening.
+   — `base` role: zsh + Starship + baseline hardening; `app_host` role: Docker + Compose plugin + Caddy host.
 3. `cd deploy && docker compose up -d` — brings up the app behind Caddy.
 4. See `scripts/bootstrap_vm.sh` for the scripted version.
 
 > **Target VM:** hostname `aiec`, VMID `421`, `192.168.1.21/24`, gateway `192.168.1.1`,
-> SSH user `leif` (bash for now; zsh planned). Already wired into the Ansible inventory
+> SSH user `leif` (zsh + Starship provisioned by the Ansible `base` role). Already wired into the Ansible inventory
 > and Tofu vars; app deploys under `/home/leif/projects/predictive-failure-agent`.
+
+> **Terminal font (client-side):** Starship's glyphs render in *your* terminal, not on the
+> VM, so the VM itself needs no font. Install **JetBrains Mono Nerd Font** on the machine you
+> connect from and select it there — Ghostty: `font-family = "JetBrainsMono Nerd Font"`;
+> VS Code: `"terminal.integrated.fontFamily": "JetBrainsMono Nerd Font"`.
 
 The `infra/tofu/` module documents how the VM *should* be reproducibly created
 (cloud-init clone on Proxmox). It is **not** run for VM 421 since it was cloned by
