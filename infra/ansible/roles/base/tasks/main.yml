@@ -11,6 +11,18 @@
     state: present
     update_cache: true
 
+# VM baseline: the automation user gets passwordless sudo so Ansible runs unattended.
+# NOTE: the FIRST contact with a fresh VM still needs this set manually or via the
+# cloud-init template (chicken-and-egg) — this task maintains/enforces it thereafter.
+- name: Grant the deploy user passwordless sudo
+  ansible.builtin.copy:
+    dest: "/etc/sudoers.d/{{ deploy_user }}"
+    content: "{{ deploy_user }} ALL=(ALL) NOPASSWD:ALL\n"
+    owner: root
+    group: root
+    mode: "0440"
+    validate: visudo -cf %s
+
 - name: Download Starship installer
   ansible.builtin.get_url:
     url: https://starship.rs/install.sh
