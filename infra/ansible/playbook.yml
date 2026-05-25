@@ -1,0 +1,8 @@
+---
+# One-shot host setup for the PFA app VM (.28): Docker + Compose plugin,
+# deploy user, and baseline hardening. Idempotent — safe to re-run.
+- name: Configure PFA application host
+  hosts: app
+  become: true
+  roles:
+    - app_host

@@ -1,0 +1,42 @@
+# App layer: FastAPI service behind Caddy (auto-TLS). The `model` service is a
+# RESERVED SLOT for local inference (Ollama/vLLM) — kept commented until
+# dedicated inference HW lands (decision 2026-05-25).
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    env_file: ../.env
+    expose:
+      - "8000"
+    restart: unless-stopped
+    # depends_on: [model]   # uncomment when the model slot is enabled
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+    restart: unless-stopped
+
+  # --- RESERVED: local model endpoint. Enable when inference HW is ready. ---
+  # model:
+  #   image: ollama/ollama:latest
+  #   volumes:
+  #     - ollama:/root/.ollama
+  #   restart: unless-stopped
+  #   # deploy:
+  #   #   resources:
+  #   #     reservations:
+  #   #       devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
+
+volumes:
+  caddy_data:
+  caddy_config:
+  # ollama:

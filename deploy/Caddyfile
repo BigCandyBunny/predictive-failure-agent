@@ -1,0 +1,16 @@
+# Replace the site address with the real hostname for .28 once assigned.
+# For a Tailscale-only service, use the tailnet name (e.g. pfa.tailXXXX.ts.net)
+# and Caddy will provision a cert via the Tailscale plugin / internal CA.
+#
+# LAN-only / no public DNS yet: use :80 (HTTP) or `tls internal` for a local CA.
+
+:80 {
+	encode gzip
+	reverse_proxy app:8000
+}
+
+# Public hostname example (auto-TLS via Let's Encrypt):
+# pfa.justresults.no {
+# 	encode gzip
+# 	reverse_proxy app:8000
+# }

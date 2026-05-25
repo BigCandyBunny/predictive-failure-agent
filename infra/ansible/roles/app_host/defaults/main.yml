@@ -1,0 +1,8 @@
+---
+deploy_user: leif
+app_dir: /opt/predictive-failure-agent
+ssh_port: 22
+allowed_tcp_ports:
+  - "{{ ssh_port }}"
+  - 80
+  - 443

@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars and fill in. terraform.tfvars is git-ignored.
+proxmox_endpoint  = "https://proxmox.internal:8006/"
+proxmox_api_token = "leif@pam!tofu=00000000-0000-0000-0000-000000000000"
+proxmox_insecure  = true
+
+target_node = "pve"
+template_id = 9000        # VMID of your Ubuntu cloud-init template
+vm_id       = 128
+vm_name     = "predictive-failure-agent"
+
+ssh_public_keys = [
+  # "ssh-ed25519 AAAA... leif@macmini",
+]

@@ -1,0 +1,66 @@
+# Predictive Failure Agent — O&G Wells
+
+Blueprint instantiation of the AIS-OS transferable reference architecture
+(decision 2026-05-25): **OpenTofu → Ansible → Docker Compose + Caddy**, with a
+reserved slot for a local model endpoint. This is Showcase #2 from
+`AIS-OS/context/agentic_ai_energy.md` and the first rep for the
+"consistently ship agentic apps" goal — clone it for the next four.
+
+## What it does
+
+Agentic loop: **perceive → reason → act**
+
+1. **Perceive** — stream pressure / temperature / flow telemetry (3W dataset).
+2. **Reason** — XGBoost / LightGBM model estimates remaining useful life (RUL).
+3. **Act** — when RUL crosses a threshold, auto-create a prioritised CMMS work
+   order (SAP PM / Maximo) with ETA.
+
+## Layout
+
+```
+infra/tofu/      OpenTofu module — provisions the VM on Proxmox (bpg/proxmox)
+infra/ansible/   Ansible — installs Docker + Caddy host, baseline hardening
+deploy/          docker-compose.yml + Caddyfile (app + reverse proxy + model slot)
+src/pfa/         FastAPI service: api / data / models / agent
+tests/           pytest smoke tests
+data/            3W dataset lands here (git-ignored; see data/README.md)
+scripts/         bootstrap_28.sh — clone/pull + run on .28
+```
+
+Layer boundaries (don't blur them): **Tofu provisions, Ansible configures,
+Compose runs the app.** See `AIS-OS/decisions/log.md` (2026-05-25) for why.
+
+## Local development
+
+```bash
+uv venv && source .venv/bin/activate    # or python -m venv
+uv pip install -e ".[dev]"
+cp .env.example .env                     # fill in CMMS + model endpoint
+uvicorn pfa.main:app --reload            # http://127.0.0.1:8000/docs
+ruff check . && pytest
+```
+
+## Continuing on .28 (the dev VM)
+
+This repo is built to be synced to the existing VM **.28** and developed there.
+
+1. Push this repo to its remote (or `rsync`/`git clone` onto .28).
+2. On .28, run the host setup once: `cd infra/ansible && ansible-playbook -i inventory.ini playbook.yml`
+   — installs Docker + Compose plugin, creates the deploy user, applies baseline hardening.
+3. `cd deploy && docker compose up -d` — brings up the app behind Caddy.
+4. See `scripts/bootstrap_28.sh` for the scripted version.
+
+> **Confirm before running:** `.28`'s subnet/user in `infra/ansible/inventory.ini`
+> are placeholders — this session could not verify the internal addressing
+> (`.15` did not appear on the detected `192.168.1.0/24`). Set the real
+> `ansible_host` / `ansible_user` first.
+
+The `infra/tofu/` module documents how the VM *should* be reproducibly created
+(cloud-init clone on Proxmox). It is **not** run for .28 since that VM already
+exists — keep it current so the next project can `tofu apply` from scratch.
+
+## Reserved, not built
+
+Local LLM inference (Ollama / vLLM) is a **reserved slot** in
+`deploy/docker-compose.yml` (commented `model` service), per the 2026-05-25
+decision to defer dedicated inference hardware. Wire it in when the HW lands.
