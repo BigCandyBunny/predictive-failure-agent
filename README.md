@@ -24,11 +24,16 @@ deploy/          docker-compose.yml + Caddyfile (app + reverse proxy + model slo
 src/pfa/         FastAPI service: api / data / models / agent
 tests/           pytest smoke tests
 data/            3W dataset lands here (git-ignored; see data/README.md)
-scripts/         bootstrap_vm.sh — clone/pull + run on the dev VM
+scripts/         bootstrap_vm.sh (run on the VM) · sync-zshrc.sh (refresh .zshrc from AIS-OS references)
 ```
 
 Layer boundaries (don't blur them): **Tofu provisions, Ansible configures,
 Compose runs the app.** See `AIS-OS/decisions/log.md` (2026-05-25) for why.
+
+> **Shell config is generated, not hand-edited.** `infra/ansible/roles/base/files/zshrc`
+> is synced from the canonical `AIS-OS references/standard_zshrc.md` by
+> `scripts/sync-zshrc.sh` (run on the MacMini). Edit the reference, re-run the script,
+> commit. The committed copy is what deploys, so the blueprint stays self-contained.
 
 ## Local development
 
