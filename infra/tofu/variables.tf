@@ -27,8 +27,8 @@ variable "template_id" {
 }
 
 variable "vm_name" {
-  type        = string
-  default     = "predictive-failure-agent"
+  type    = string
+  default = "predictive-failure-agent"
 }
 
 variable "vm_id" {
