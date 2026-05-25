@@ -1,6 +1,6 @@
 # Reproducible provisioning of the PFA VM by cloning a cloud-init template.
-# NOTE: .28 already exists, so this is not applied for the current dev VM — it
-# documents how to recreate it and is the path the *next* project clones.
+# NOTE: VM 421 was cloned by hand, so this is not applied for the current dev VM —
+# it documents how to recreate it and is the path the *next* project clones.
 
 resource "proxmox_virtual_environment_vm" "pfa" {
   name      = var.vm_name
@@ -34,9 +34,8 @@ resource "proxmox_virtual_environment_vm" "pfa" {
   initialization {
     ip_config {
       ipv4 {
-        # Static .28 on the internal subnet. Confirm the subnet before apply —
-        # internal addressing was not verified (.15 absent from 192.168.1.0/24).
-        address = "192.168.1.28/24"
+        # Static .21 on the 192.168.1.0/24 LAN (VMID 421, per the numbering scheme).
+        address = "192.168.1.21/24"
         gateway = "192.168.1.1"
       }
     }

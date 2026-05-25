@@ -5,7 +5,7 @@ proxmox_insecure  = true
 
 target_node = "pve"
 template_id = 9000        # VMID of your Ubuntu cloud-init template
-vm_id       = 128
+vm_id       = 421
 vm_name     = "predictive-failure-agent"
 
 ssh_public_keys = [

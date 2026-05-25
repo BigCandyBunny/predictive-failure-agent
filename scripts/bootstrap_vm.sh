@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Scripted continuation on the dev VM .28. Run from the repo root ON .28
-# (after syncing/cloning the repo there). Idempotent-ish.
+# Scripted continuation on the PFA dev VM (421 / 192.168.1.21). Run from the repo
+# root ON the VM (after syncing/cloning the repo there). Idempotent-ish.
 #
-# Prereq: confirm infra/ansible/inventory.ini has the real host/user for .28.
+# Prereq: infra/ansible/inventory.ini host/user are set (VMID 421, .21, user leif).
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

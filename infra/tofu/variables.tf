@@ -33,8 +33,8 @@ variable "vm_name" {
 
 variable "vm_id" {
   type        = number
-  description = "Target VMID. The dev VM is .28 on the internal network."
-  default     = 128
+  description = "Target VMID. PFA dev/test VM = 421 (4xx range; last two digits = IP octet .21)."
+  default     = 421
 }
 
 variable "cores" {
