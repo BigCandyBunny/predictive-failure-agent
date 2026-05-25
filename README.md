@@ -40,9 +40,9 @@ uvicorn pfa.main:app --reload            # http://127.0.0.1:8000/docs
 ruff check . && pytest
 ```
 
-## Continuing on the dev VM (421 / 192.168.1.21)
+## Continuing on the dev VM (aiec — 421 / 192.168.1.21)
 
-This repo is built to be synced to the dev VM **421 (`192.168.1.21`)** and developed there.
+This repo is built to be synced to the dev VM **aiec (`192.168.1.21`, VMID 421)** and developed there.
 
 1. Push this repo to its remote (or `rsync`/`git clone` onto the VM).
 2. On the VM, run the host setup once: `cd infra/ansible && ansible-playbook -i inventory.ini playbook.yml`
@@ -50,9 +50,9 @@ This repo is built to be synced to the dev VM **421 (`192.168.1.21`)** and devel
 3. `cd deploy && docker compose up -d` — brings up the app behind Caddy.
 4. See `scripts/bootstrap_vm.sh` for the scripted version.
 
-> **Target VM:** VMID `421`, `192.168.1.21/24`, gateway `192.168.1.1`, SSH user
-> `leif` (bash for now; zsh planned). Already wired into the Ansible inventory and
-> Tofu vars; app deploys under `/home/leif/projects/predictive-failure-agent`.
+> **Target VM:** hostname `aiec`, VMID `421`, `192.168.1.21/24`, gateway `192.168.1.1`,
+> SSH user `leif` (bash for now; zsh planned). Already wired into the Ansible inventory
+> and Tofu vars; app deploys under `/home/leif/projects/predictive-failure-agent`.
 
 The `infra/tofu/` module documents how the VM *should* be reproducibly created
 (cloud-init clone on Proxmox). It is **not** run for VM 421 since it was cloned by
