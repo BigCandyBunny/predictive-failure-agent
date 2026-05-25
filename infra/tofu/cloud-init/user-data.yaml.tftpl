@@ -1,0 +1,14 @@
+#cloud-config
+# Day-0 seed ONLY: identity + reachability + passwordless sudo, so Ansible can
+# connect and `become` on first boot. The full standard (git, ansible, zsh,
+# Starship, Docker, hardening) is day-1 — applied by the Ansible base/app_host
+# roles, NOT here. Keep this minimal.
+users:
+  - name: ${deploy_user}
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    ssh_authorized_keys:
+%{ for key in ssh_public_keys ~}
+      - ${key}
+%{ endfor ~}

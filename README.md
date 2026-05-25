@@ -18,7 +18,7 @@ Agentic loop: **perceive → reason → act**
 ## Layout
 
 ```
-infra/tofu/      OpenTofu module — provisions the VM on Proxmox (bpg/proxmox)
+infra/tofu/      OpenTofu module — provisions the VM (bpg/proxmox); IP derived from VMID; day-0 cloud-init seed (ansible key + NOPASSWD sudo)
 infra/ansible/   Ansible — base (git + ansible + zsh + Starship + hardening) + app_host (Docker + Caddy)
 deploy/          docker-compose.yml + Caddyfile (app + reverse proxy + model slot)
 src/pfa/         FastAPI service: api / data / models / agent
