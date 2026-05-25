@@ -1,12 +1,13 @@
 ---
-# Base OS + shell baseline. Reusable across all blueprint VMs (not app-specific):
-# zsh + Starship prompt + the standard .zshrc, with the user's login shell set to zsh.
-- name: Install base shell packages
+# Base OS baseline — reusable across all blueprint VMs (not app-specific). VM standard:
+# git + ansible (every VM is self-manageable), zsh + Starship + the standard .zshrc.
+- name: Install VM baseline packages
   ansible.builtin.apt:
     name:
       - zsh
       - curl
       - git
+      - ansible
     state: present
     update_cache: true
 

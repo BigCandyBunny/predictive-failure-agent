@@ -19,7 +19,7 @@ Agentic loop: **perceive → reason → act**
 
 ```
 infra/tofu/      OpenTofu module — provisions the VM on Proxmox (bpg/proxmox)
-infra/ansible/   Ansible — base (zsh + Starship + hardening) + app_host (Docker + Caddy)
+infra/ansible/   Ansible — base (git + ansible + zsh + Starship + hardening) + app_host (Docker + Caddy)
 deploy/          docker-compose.yml + Caddyfile (app + reverse proxy + model slot)
 src/pfa/         FastAPI service: api / data / models / agent
 tests/           pytest smoke tests
@@ -46,7 +46,7 @@ This repo is built to be synced to the dev VM **aiec (`192.168.1.21`, VMID 421)*
 
 1. Push this repo to its remote (or `rsync`/`git clone` onto the VM).
 2. On the VM, run the host setup once: `cd infra/ansible && ansible-playbook -i inventory.ini playbook.yml`
-   — `base` role: zsh + Starship + baseline hardening; `app_host` role: Docker + Compose plugin + Caddy host.
+   — `base` role: git + ansible + zsh + Starship + baseline hardening; `app_host` role: Docker + Compose plugin + Caddy host.
 3. `cd deploy && docker compose up -d` — brings up the app behind Caddy.
 4. See `scripts/bootstrap_vm.sh` for the scripted version.
 
