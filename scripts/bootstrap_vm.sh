@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Scripted continuation on the PFA dev VM (421 / 192.168.1.21). Run from the repo
+# Scripted continuation on the PFA dev VM (421 / <lan>.21). Run from the repo
 # root ON the VM (after syncing/cloning the repo there). Idempotent-ish.
 #
 # Prereq: infra/ansible/inventory.ini host/user are set (VMID 421, .21, user leif).

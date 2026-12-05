@@ -45,9 +45,9 @@ uvicorn pfa.main:app --reload            # http://127.0.0.1:8000/docs
 ruff check . && pytest
 ```
 
-## Continuing on the dev VM (aiec — 421 / 192.168.1.21)
+## Continuing on the dev VM (aiec — 421 / <lan>.21)
 
-This repo is built to be synced to the dev VM **aiec (`192.168.1.21`, VMID 421)** and developed there.
+This repo is built to be synced to the dev VM **aiec (`<lan>.21`, VMID 421)** and developed there.
 
 1. Push this repo to its remote (or `rsync`/`git clone` onto the VM).
 2. On the VM, run the host setup once: `cd infra/ansible && ansible-playbook -i inventory.ini playbook.yml`
@@ -55,9 +55,14 @@ This repo is built to be synced to the dev VM **aiec (`192.168.1.21`, VMID 421)*
 3. `cd deploy && docker compose up -d` — brings up the app behind Caddy.
 4. See `scripts/bootstrap_vm.sh` for the scripted version.
 
-> **Target VM:** hostname `aiec`, VMID `421`, `192.168.1.21/24`, gateway `192.168.1.1`,
+> **Target VM:** hostname `aiec`, VMID `421`, `<lan>.21/24`, gateway `<lan>.1`,
 > SSH user `leif` (zsh + Starship provisioned by the Ansible `base` role). Already wired into the Ansible inventory
 > and Tofu vars; app deploys under `/home/leif/projects/predictive-failure-agent`.
+>
+> **LAN prefix:** `<lan>` is the LAN's first three octets, which this public repo does not carry.
+> Tofu reads it from `~/.config/lan-prefix` (one line, e.g. `192.0.2`) unless `TF_VAR_subnet_prefix`
+> is set; Ansible reads the same file unless `LAN_PREFIX` is set. Whichever machine runs them needs
+> the file; without it they stop and say so.
 
 > **Terminal font (client-side):** Starship's glyphs render in *your* terminal, not on the
 > VM, so the VM itself needs no font. Install **JetBrains Mono Nerd Font** on the machine you

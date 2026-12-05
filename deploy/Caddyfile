@@ -1,5 +1,5 @@
-# Host: aiec (192.168.1.21) — LAN dev VM, no public DNS. Served on :80, which
-# answers for both http://aiec/ and http://192.168.1.21/.
+# Host: aiec (<lan>.21) — LAN dev VM, no public DNS. Served on :80, which
+# answers for both http://aiec/ and http://<lan>.21/.
 # For local HTTPS, switch to Caddy's internal CA:
 #     aiec {
 #         tls internal
