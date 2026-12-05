@@ -9,7 +9,7 @@ vm_id             = 421           # 4xx dev/test; last two digits -> IP .21 (der
 vm_name           = "predictive-failure-agent"
 snippet_datastore = "local"       # must have the "Snippets" content type enabled
 deploy_user       = "leif"
-# subnet_prefix / gateway default to 192.168.1 / 192.168.1.1
+# subnet_prefix defaults to the contents of ~/.config/lan-prefix; gateway to <prefix>.1
 
 # Day-0 authorized keys — include the dedicated 'ansible' control-node key:
 ssh_public_keys = [

@@ -60,9 +60,9 @@ resource "proxmox_virtual_environment_vm" "pfa" {
     ip_config {
       ipv4 {
         # IP is DERIVED from vm_id per the numbering scheme (last two digits = octet),
-        # so VMID and IP can never drift. 421 -> .21 on ${var.subnet_prefix}.0/24.
-        address = "${var.subnet_prefix}.${local.ip_last_octet}/24"
-        gateway = var.gateway
+        # so VMID and IP can never drift. 421 -> .21 on ${local.subnet_prefix}.0/24.
+        address = "${local.subnet_prefix}.${local.ip_last_octet}/24"
+        gateway = local.gateway
       }
     }
 
